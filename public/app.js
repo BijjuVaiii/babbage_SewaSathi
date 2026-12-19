@@ -131,6 +131,7 @@ function openService(service) {
       <h4>Cases covered</h4><div class="tags">${service.cases.map((c) => `<span class="tag">${escapeHtml(c)}</span>`).join("")}</div>
       <h4>Documents checklist</h4>${list(service.documents)}
       <h4>Fees</h4>${list(Object.values(service.fees).map(String))}
+      ${service.fees_source ? `<p class="fee-source">Fee source: ${formatReply(service.fees_source)}</p>` : ""}
       <h4>Steps</h4>${list(service.steps, true)}
       <h4>Where to go</h4><p>${escapeHtml(service.where)}<br />${portal}</p>
       <h4>Processing time</h4><p>${escapeHtml(service.processing_time)}</p>

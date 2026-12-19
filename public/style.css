@@ -209,3 +209,4 @@ a { color: var(--navy); }
 .empty { color: var(--muted); text-align: center; }
 .side .portals { max-height: 360px; overflow-y: auto; }
 @media (max-width: 640px) { .search { flex: 1 1 100%; } }
+.dialog .fee-source { margin: 6px 0 0; font-size: .82rem; color: var(--muted); word-break: break-word; }

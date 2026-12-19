@@ -10,7 +10,12 @@
       "name": "Citizenship certificate",
       "name_ne": "नागरिकता प्रमाणपत्र",
       "category": "Identity documents",
-      "cases": ["new (by descent, age 16+)", "lost or damaged (duplicate copy / pratilipi)", "correction of name, date of birth or address", "married woman (by marriage)"],
+      "cases": [
+        "new (by descent, age 16+)",
+        "lost or damaged (duplicate copy / pratilipi)",
+        "correction of name, date of birth or address",
+        "married woman (by marriage)"
+      ],
       "documents": [
         "Recommendation letter (sifaris) from your ward office",
         "Birth registration certificate",
@@ -44,9 +49,16 @@
       "name": "Passport (e-Passport)",
       "name_ne": "राहदानी (ई-पासपोर्ट)",
       "category": "Identity documents",
-      "cases": ["first-time", "renewal", "lost or damaged", "minor (under 16)", "applying from abroad"],
+      "cases": [
+        "first-time",
+        "renewal",
+        "lost or damaged",
+        "minor (under 16)",
+        "applying from abroad"
+      ],
       "documents": [
         "Original Nepali citizenship certificate + photocopy",
+        "National ID (NID) number: required for e-passport, except applicants under 16 and those applying through an embassy",
         "Online pre-enrolment form printout with appointment slip",
         "Fee payment voucher or online payment receipt",
         "Renewal: old passport (original + copy of the bio-data page)",
@@ -55,11 +67,14 @@
         "Abroad: apply through the nearest Nepali embassy or consulate"
       ],
       "fees": {
-        "regular_34_pages": "NPR 5,000 (verify)",
-        "fast_track_34_pages": "NPR 12,000 (verify)",
-        "note": "Fees for 66-page passports, lost or damaged cases and applications from abroad are different."
+        "new_or_renew": "34 pages: NPR 12,000. 66 pages: NPR 20,000.",
+        "child_under_10": "34 pages: NPR 9,500. 66 pages: NPR 14,500.",
+        "lost_or_damaged": "34 pages: NPR 17,000. 66 pages: NPR 25,000 (child under 10: NPR 14,500 / NPR 19,500).",
+        "official_error": "Free if the mistake was made by the office.",
+        "abroad": "Set by each Nepali embassy or consulate; ask the mission where you apply.",
+        "fast_track": "Urgent (fast-track) service costs extra; ask the Department of Passports (verify)."
       },
-      "processing_time": "Regular: about 2-4 weeks. Fast track: a few working days. Varies by office.",
+      "processing_time": "Depends on the office. Applying through an embassy abroad usually takes 15-30 days.",
       "steps": [
         "Fill the online pre-enrolment form at the official portal and book an appointment",
         "Pay the fee through the listed bank or online payment option",
@@ -69,14 +84,20 @@
       ],
       "where": "District Administration Office (DAO) of your district, or Department of Passports, Tripureshwor, Kathmandu (fast track). Abroad: Nepali embassy or consulate.",
       "portal": "https://nepalpassport.gov.np",
-      "source": "Department of Passports, Government of Nepal (nepalpassport.gov.np)"
+      "source": "Department of Passports, Government of Nepal (nepalpassport.gov.np)",
+      "fees_source": "https://nepalpassport.gov.np/process/-41"
     },
     {
       "id": "national_id",
       "name": "National ID card (Rastriya Parichaya Patra)",
       "name_ne": "राष्ट्रिय परिचयपत्र",
       "category": "Identity documents",
-      "cases": ["new enrolment", "lost or damaged card (reprint)", "correction of details", "check NID number"],
+      "cases": [
+        "new enrolment",
+        "lost or damaged card (reprint)",
+        "correction of details",
+        "check NID number"
+      ],
       "documents": [
         "Original Nepali citizenship certificate",
         "Online pre-enrolment submission (optional but saves time)",
@@ -105,7 +126,12 @@
       "name": "Voter registration and Voter ID",
       "name_ne": "मतदाता नामावली दर्ता र मतदाता परिचयपत्र",
       "category": "Identity documents",
-      "cases": ["new voter registration (age 18+)", "change of address / transfer", "lost voter ID card", "check name in voter list"],
+      "cases": [
+        "new voter registration (age 18+)",
+        "change of address / transfer",
+        "lost voter ID card",
+        "check name in voter list"
+      ],
       "documents": [
         "Original Nepali citizenship certificate + photocopy",
         "Proof of current address if registering in a different place (e.g. migration certificate or ward recommendation)",
@@ -132,7 +158,13 @@
       "name": "Driving license",
       "name_ne": "सवारी चालक अनुमतिपत्र (लाइसेन्स)",
       "category": "Identity documents",
-      "cases": ["new license", "add a category (e.g. car to motorcycle)", "renewal", "lost or damaged (duplicate)", "check smart card print status"],
+      "cases": [
+        "new license",
+        "add a category (e.g. car to motorcycle)",
+        "renewal",
+        "lost or damaged (duplicate)",
+        "check smart card print status"
+      ],
       "documents": [
         "Original Nepali citizenship certificate + photocopy",
         "Blood group report",
@@ -163,7 +195,12 @@
       "name": "Non-Resident Nepali (NRN) ID card",
       "name_ne": "गैरआवासीय नेपाली परिचयपत्र",
       "category": "Identity documents",
-      "cases": ["new NRN card (Nepali living abroad)", "new NRN card (foreign citizen of Nepali origin)", "renewal", "lost card"],
+      "cases": [
+        "new NRN card (Nepali living abroad)",
+        "new NRN card (foreign citizen of Nepali origin)",
+        "renewal",
+        "lost card"
+      ],
       "documents": [
         "Filled NRN ID card application form",
         "Passport copy (Nepali or foreign)",
@@ -192,7 +229,11 @@
       "name": "Police clearance report",
       "name_ne": "प्रहरी चारित्रिक प्रमाणपत्र",
       "category": "Identity documents",
-      "cases": ["new report (in Nepal)", "applying from abroad", "check report status"],
+      "cases": [
+        "new report (in Nepal)",
+        "applying from abroad",
+        "check report status"
+      ],
       "documents": [
         "Citizenship certificate (scan or copy)",
         "Passport (scan or copy)",
@@ -219,7 +260,13 @@
       "name": "Birth registration certificate",
       "name_ne": "जन्म दर्ता प्रमाणपत्र",
       "category": "Civil registration",
-      "cases": ["new registration (within 35 days)", "late registration", "lost certificate (copy)", "English version for passport or visa", "correction"],
+      "cases": [
+        "new registration (within 35 days)",
+        "late registration",
+        "lost certificate (copy)",
+        "English version for passport or visa",
+        "correction"
+      ],
       "documents": [
         "Father's and mother's citizenship certificates (original + copy)",
         "Hospital birth record or discharge paper, if born in a hospital",
@@ -228,28 +275,35 @@
         "Lost: written application with details of the original registration"
       ],
       "fees": {
-        "within_35_days": "Free",
-        "late": "Small late fee (verify with the ward office)",
-        "copy_or_english": "Small fee for a copy or English certificate (verify)"
+        "within_35_days": "No fee for the registration form within 35 days.",
+        "late": "Late fee NPR 200 after 35 days (US$ 25 if registered through a Nepali embassy).",
+        "lost_copy": "Copy of a lost certificate: NPR 500 (US$ 30 abroad); half if the loss was beyond your control and certified.",
+        "english": "English or bilingual certificate: ask your ward office (verify)."
       },
       "processing_time": "Usually the same day at the ward office.",
       "steps": [
         "Go to the ward office where the child's family lives (usually the father's or mother's permanent ward)",
-        "Fill the birth registration form; the father, mother or guardian is the informant",
+        "Fill the birth registration form within 35 days; the father or mother is the informant (otherwise a family member aged 18+)",
         "Submit parents' citizenships and the hospital record",
         "Collect the birth registration certificate",
         "For an English version or a lost copy, apply at the same ward office"
       ],
       "where": "Your ward office (local registrar)",
       "portal": "https://donidcr.gov.np",
-      "source": "Department of National ID and Civil Registration (donidcr.gov.np)"
+      "source": "Department of National ID and Civil Registration (donidcr.gov.np)",
+      "fees_source": "National ID and Civil Registration Rules 2077, Schedule 3 (lawcommission.gov.np/content/12841)"
     },
     {
       "id": "death_certificate",
       "name": "Death registration certificate",
       "name_ne": "मृत्यु दर्ता प्रमाणपत्र",
       "category": "Civil registration",
-      "cases": ["new registration (within 35 days)", "late registration", "lost certificate (copy)", "English version"],
+      "cases": [
+        "new registration (within 35 days)",
+        "late registration",
+        "lost certificate (copy)",
+        "English version"
+      ],
       "documents": [
         "Citizenship certificate of the person who died (original or copy)",
         "Citizenship certificate of the family member registering (informant)",
@@ -258,12 +312,13 @@
         "Lost: written application with details of the original registration"
       ],
       "fees": {
-        "within_35_days": "Free",
-        "late": "Small late fee (verify with the ward office)"
+        "within_35_days": "No fee for the registration form within 35 days.",
+        "late": "Late fee NPR 200 after 35 days (US$ 25 through a Nepali embassy).",
+        "lost_copy": "Copy of a lost certificate: NPR 500 (US$ 30 abroad)."
       },
       "processing_time": "Usually the same day at the ward office.",
       "steps": [
-        "A close family member goes to the ward office of the deceased person's permanent address",
+        "Within 35 days, the father, mother, spouse, son or daughter (otherwise a family member aged 18+) goes to the ward office of the deceased person's permanent address",
         "Fill the death registration form",
         "Submit the citizenship documents and hospital report",
         "Collect the death registration certificate",
@@ -271,14 +326,19 @@
       ],
       "where": "Ward office of the deceased person's permanent address",
       "portal": "https://donidcr.gov.np",
-      "source": "Department of National ID and Civil Registration (donidcr.gov.np)"
+      "source": "Department of National ID and Civil Registration (donidcr.gov.np)",
+      "fees_source": "National ID and Civil Registration Rules 2077, Schedule 3 (lawcommission.gov.np/content/12841)"
     },
     {
       "id": "divorce_certificate",
       "name": "Divorce registration certificate",
       "name_ne": "सम्बन्ध विच्छेद दर्ता प्रमाणपत्र",
       "category": "Civil registration",
-      "cases": ["register a divorce after the court decision", "lost certificate (copy)", "English version"],
+      "cases": [
+        "register a divorce after the court decision",
+        "lost certificate (copy)",
+        "English version"
+      ],
       "documents": [
         "Certified copy of the District Court divorce decision",
         "Marriage registration certificate",
@@ -286,26 +346,34 @@
         "Lost: written application with details of the original registration"
       ],
       "fees": {
-        "registration": "Free within 35 days of the decision; small late fee after that (verify)"
+        "within_35_days": "No fee for the registration form within 35 days.",
+        "late": "Late fee NPR 200 after 35 days.",
+        "lost_copy": "Copy of a lost certificate: NPR 500."
       },
       "processing_time": "Usually the same day at the ward office after the court decision.",
       "steps": [
         "A divorce is decided by the District Court; consult a lawyer for the court case",
         "Get a certified copy of the court decision",
-        "Go to the ward office within 35 days and fill the divorce registration form",
+        "Either of the divorced persons goes to the ward office within 35 days and fills the divorce registration form",
         "Submit the court decision, marriage certificate and citizenship copies",
         "Collect the divorce registration certificate"
       ],
       "where": "District Court (decision), then your ward office (registration)",
       "portal": "https://donidcr.gov.np",
-      "source": "Department of National ID and Civil Registration (donidcr.gov.np); Supreme Court of Nepal (supremecourt.gov.np)"
+      "source": "Department of National ID and Civil Registration (donidcr.gov.np); Supreme Court of Nepal (supremecourt.gov.np)",
+      "fees_source": "National ID and Civil Registration Rules 2077, Schedule 3 (lawcommission.gov.np/content/12841)"
     },
     {
       "id": "pan",
       "name": "PAN registration (Personal / Business)",
       "name_ne": "प्यान दर्ता",
       "category": "Tax and revenue",
-      "cases": ["individual (personal PAN)", "sole proprietor / business", "lost PAN card (duplicate)", "update details"],
+      "cases": [
+        "individual (personal PAN)",
+        "sole proprietor / business",
+        "lost PAN card (duplicate)",
+        "update details"
+      ],
       "documents": [
         "Original citizenship certificate + photocopy",
         "One recent passport-size photo",
@@ -334,7 +402,12 @@
       "name": "Income tax filing guidance",
       "name_ne": "आयकर विवरण दाखिला",
       "category": "Tax and revenue",
-      "cases": ["salaried employee", "self-employed / small business", "VAT-registered business", "late filing"],
+      "cases": [
+        "salaried employee",
+        "self-employed / small business",
+        "VAT-registered business",
+        "late filing"
+      ],
       "documents": [
         "PAN number and taxpayer portal login",
         "Income records for the fiscal year (salary slips, sales and purchase records)",
@@ -343,9 +416,12 @@
         "Bank voucher or online payment receipt for tax paid"
       ],
       "fees": {
-        "filing": "No filing fee. Late filing or late payment can bring fees and interest (verify)."
+        "filing": "No fee to file a return.",
+        "late_return": "Late income tax return: fee of NPR 1,200 per return, or 0.1% a year of assessable income if higher, depending on taxpayer type (Income Tax Act s.117).",
+        "late_tax": "Unpaid tax: interest of 15% a year for each month or part month (s.119).",
+        "vat": "VAT return and payment due within 25 days after each month. Late return: NPR 1,000 per period or 0.05% of tax per day, whichever is higher; late payment adds 10% a year fee plus 15% a year interest (VAT Act s.18, 19, 26, 29)."
       },
-      "processing_time": "Annual return is due within 3 months after the fiscal year ends (by end of Ashwin); an extension may be requested. VAT returns are usually due within 25 days after each month.",
+      "processing_time": "Annual return is due within 3 months after the fiscal year ends (by end of Ashwin). You can apply in writing before the deadline for up to 3 more months, but interest still applies. VAT returns are due within 25 days after each month.",
       "steps": [
         "Salaried with only salary income: your employer usually deducts tax (TDS); check if you still need to file",
         "Self-employed or business: log in to the IRD taxpayer portal with your PAN",
@@ -355,14 +431,22 @@
       ],
       "where": "Online on the IRD taxpayer portal; help at your Inland Revenue Office (IRO) or Taxpayer Service Office (TSO)",
       "portal": "https://ird.gov.np",
-      "source": "Inland Revenue Department, Nepal (ird.gov.np)"
+      "source": "Inland Revenue Department, Nepal (ird.gov.np)",
+      "fees_source": "https://ird.gov.np/content/13405 (Income Tax Act 2058) and https://ird.gov.np/content/13407 (VAT Act 2052), as amended by Finance Act 2082"
     },
     {
       "id": "bank_account",
       "name": "Bank account opening (KYC checklist)",
       "name_ne": "बैंक खाता खोल्ने (KYC)",
       "category": "Banking and investment",
-      "cases": ["savings account", "minor account", "account for a foreign worker / remittance", "update KYC", "close an account", "lost debit card or cheque book"],
+      "cases": [
+        "savings account",
+        "minor account",
+        "account for a foreign worker / remittance",
+        "update KYC",
+        "close an account",
+        "lost debit card or cheque book"
+      ],
       "documents": [
         "Original citizenship certificate + photocopy (or passport / national ID)",
         "Two recent passport-size photos",
@@ -394,7 +478,13 @@
       "name": "Demat account and Meroshare",
       "name_ne": "डिम्याट खाता र मेरोशेयर",
       "category": "Banking and investment",
-      "cases": ["open a new Demat account", "Meroshare registration (to apply for IPOs)", "update KYC", "renew Demat or Meroshare", "trading account with a broker (TMS)"],
+      "cases": [
+        "open a new Demat account",
+        "Meroshare registration (to apply for IPOs)",
+        "update KYC",
+        "renew Demat or Meroshare",
+        "trading account with a broker (TMS)"
+      ],
       "documents": [
         "Citizenship certificate (original + copy)",
         "Recent passport-size photo",
@@ -404,7 +494,8 @@
       ],
       "fees": {
         "demat": "Small opening fee plus a yearly renewal fee, set by CDSC (verify with your DP)",
-        "meroshare": "Small yearly Meroshare fee (verify)"
+        "meroshare": "Small yearly Meroshare fee (verify)",
+        "dematerialization": "No charge for converting paper shares to Demat (CDSC FAQ)."
       },
       "processing_time": "Usually 1-3 working days. Many DPs offer online KYC.",
       "steps": [
@@ -423,7 +514,12 @@
       "name": "Social Security Fund (SSF)",
       "name_ne": "सामाजिक सुरक्षा कोष",
       "category": "Social security",
-      "cases": ["employee enrolment through employer", "self-employed or foreign-employment worker", "get or replace SSF ID card", "claim a benefit (medical, maternity, accident, old age)"],
+      "cases": [
+        "employee enrolment through employer",
+        "self-employed or foreign-employment worker",
+        "get or replace SSF ID card",
+        "claim a benefit (medical, maternity, accident, old age)"
+      ],
       "documents": [
         "Citizenship certificate",
         "Recent passport-size photo",
@@ -433,8 +529,11 @@
         "Claims: claim form and supporting bills, reports or certificates"
       ],
       "fees": {
-        "contribution": "For employees, contributions are shared by employer and employee as a percentage of basic salary (verify current rates on ssf.gov.np)",
-        "id_card": "Free or small fee (verify)"
+        "employee": "31% of basic salary: 20% from employer + 11% from employee.",
+        "self_employed": "31% of a chosen amount between the minimum basic wage and 3 times it.",
+        "informal_sector": "11% of the minimum basic wage, plus 9.37% added by the government.",
+        "foreign_employment": "At least 21.33% of the minimum basic wage.",
+        "id_card": "Free (SSF ID card with social security number)."
       },
       "processing_time": "Enrolment is done online by the employer. Claim processing time depends on the benefit.",
       "steps": [
@@ -446,23 +545,30 @@
       ],
       "where": "Online on the SSF portal or at a Social Security Fund office",
       "portal": "https://ssf.gov.np",
-      "source": "Social Security Fund, Nepal (ssf.gov.np)"
+      "source": "Social Security Fund, Nepal (ssf.gov.np)",
+      "fees_source": "https://ssf.gov.np/services/the-amount-to-be-deposited-in-the-fund-to-be-included-in-the-scheme and SSF operation procedures (ssf.gov.np)"
     },
     {
       "id": "electricity_bill",
       "name": "Electricity bill (NEA): payment, dispute, name transfer",
       "name_ne": "बिजुली बिल (नेपाल विद्युत प्राधिकरण)",
       "category": "Household bills and utilities",
-      "cases": ["pay a bill", "wrong or high bill (dispute)", "name transfer on meter", "reconnection after disconnection"],
+      "cases": [
+        "pay a bill",
+        "wrong or high bill (dispute)",
+        "name transfer on meter",
+        "reconnection after disconnection"
+      ],
       "documents": [
         "Payment: SC number (service connection number) and customer ID from your bill card",
         "Dispute: latest bill, a photo of the current meter reading, and a written application",
-        "Name transfer: application form, new owner's citizenship copy, land ownership certificate (lalpurja) or rental agreement, last paid bill, previous owner's consent or sale deed",
+        "Name transfer: application form, certified citizenship copy, land ownership certificate (lalpurja) copy, sale/transfer deed copy, proof that all electricity dues are paid",
         "Reconnection: payment of all dues plus the reconnection charge"
       ],
       "fees": {
-        "payment_timing": "Pay within 7 days of meter reading for a 2% rebate. Late fines increase step by step after 15 days, and the line can be disconnected for long non-payment (verify current rules).",
-        "name_transfer": "Small service fee at the distribution center (verify)."
+        "payment_timing": "Within 7 days of meter reading: 2% rebate. Days 8-15: bill amount. Up to day 30: +5%. Up to day 40: +10%. After 40 days: +25%. Unpaid lines can be disconnected.",
+        "reconnection": "Reconnection NPR 500 (plus NPR 10 application form).",
+        "name_transfer": "About NPR 500 to 2,000 depending on the case (inheritance/partition, sale, industrial); confirm the exact amount at your distribution center."
       },
       "processing_time": "Payment: instant online. Dispute: inspection usually within a few working days. Name transfer: a few working days.",
       "steps": [
@@ -473,14 +579,21 @@
       ],
       "where": "Your local Nepal Electricity Authority (NEA) distribution center",
       "portal": "https://www.nea.org.np",
-      "source": "Nepal Electricity Authority (nea.org.np)"
+      "source": "Nepal Electricity Authority (nea.org.np)",
+      "fees_source": "NEA citizen charter: https://nea.org.np/detail/citizen-charter"
     },
     {
       "id": "water_bill",
       "name": "Water bill payment and disputes",
       "name_ne": "खानेपानी महसुल",
       "category": "Household bills and utilities",
-      "cases": ["pay a bill", "wrong or high bill (dispute)", "new connection", "name transfer", "reconnection"],
+      "cases": [
+        "pay a bill",
+        "wrong or high bill (dispute)",
+        "new connection",
+        "name transfer",
+        "reconnection"
+      ],
       "documents": [
         "Payment: customer number and branch name from your water bill",
         "Dispute: latest bill, meter photo and a written application",

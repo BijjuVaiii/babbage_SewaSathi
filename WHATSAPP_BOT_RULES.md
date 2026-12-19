@@ -105,6 +105,7 @@ SERVICES DATA (JSON):
       ],
       "documents": [
         "Original Nepali citizenship certificate + photocopy",
+        "National ID (NID) number: required for e-passport, except applicants under 16 and those applying through an embassy",
         "Online pre-enrolment form printout with appointment slip",
         "Fee payment voucher or online payment receipt",
         "Renewal: old passport (original + copy of the bio-data page)",
@@ -113,11 +114,14 @@ SERVICES DATA (JSON):
         "Abroad: apply through the nearest Nepali embassy or consulate"
       ],
       "fees": {
-        "regular_34_pages": "NPR 5,000 (verify)",
-        "fast_track_34_pages": "NPR 12,000 (verify)",
-        "note": "Fees for 66-page passports, lost or damaged cases and applications from abroad are different."
+        "new_or_renew": "34 pages: NPR 12,000. 66 pages: NPR 20,000.",
+        "child_under_10": "34 pages: NPR 9,500. 66 pages: NPR 14,500.",
+        "lost_or_damaged": "34 pages: NPR 17,000. 66 pages: NPR 25,000 (child under 10: NPR 14,500 / NPR 19,500).",
+        "official_error": "Free if the mistake was made by the office.",
+        "abroad": "Set by each Nepali embassy or consulate; ask the mission where you apply.",
+        "fast_track": "Urgent (fast-track) service costs extra; ask the Department of Passports (verify)."
       },
-      "processing_time": "Regular: about 2-4 weeks. Fast track: a few working days. Varies by office.",
+      "processing_time": "Depends on the office. Applying through an embassy abroad usually takes 15-30 days.",
       "steps": [
         "Fill the online pre-enrolment form at the official portal and book an appointment",
         "Pay the fee through the listed bank or online payment option",
@@ -127,7 +131,8 @@ SERVICES DATA (JSON):
       ],
       "where": "District Administration Office (DAO) of your district, or Department of Passports, Tripureshwor, Kathmandu (fast track). Abroad: Nepali embassy or consulate.",
       "portal": "https://nepalpassport.gov.np",
-      "source": "Department of Passports, Government of Nepal (nepalpassport.gov.np)"
+      "source": "Department of Passports, Government of Nepal (nepalpassport.gov.np)",
+      "fees_source": "https://nepalpassport.gov.np/process/-41"
     },
     {
       "id": "national_id",
@@ -317,21 +322,23 @@ SERVICES DATA (JSON):
         "Lost: written application with details of the original registration"
       ],
       "fees": {
-        "within_35_days": "Free",
-        "late": "Small late fee (verify with the ward office)",
-        "copy_or_english": "Small fee for a copy or English certificate (verify)"
+        "within_35_days": "No fee for the registration form within 35 days.",
+        "late": "Late fee NPR 200 after 35 days (US$ 25 if registered through a Nepali embassy).",
+        "lost_copy": "Copy of a lost certificate: NPR 500 (US$ 30 abroad); half if the loss was beyond your control and certified.",
+        "english": "English or bilingual certificate: ask your ward office (verify)."
       },
       "processing_time": "Usually the same day at the ward office.",
       "steps": [
         "Go to the ward office where the child's family lives (usually the father's or mother's permanent ward)",
-        "Fill the birth registration form; the father, mother or guardian is the informant",
+        "Fill the birth registration form within 35 days; the father or mother is the informant (otherwise a family member aged 18+)",
         "Submit parents' citizenships and the hospital record",
         "Collect the birth registration certificate",
         "For an English version or a lost copy, apply at the same ward office"
       ],
       "where": "Your ward office (local registrar)",
       "portal": "https://donidcr.gov.np",
-      "source": "Department of National ID and Civil Registration (donidcr.gov.np)"
+      "source": "Department of National ID and Civil Registration (donidcr.gov.np)",
+      "fees_source": "National ID and Civil Registration Rules 2077, Schedule 3 (lawcommission.gov.np/content/12841)"
     },
     {
       "id": "death_certificate",
@@ -352,12 +359,13 @@ SERVICES DATA (JSON):
         "Lost: written application with details of the original registration"
       ],
       "fees": {
-        "within_35_days": "Free",
-        "late": "Small late fee (verify with the ward office)"
+        "within_35_days": "No fee for the registration form within 35 days.",
+        "late": "Late fee NPR 200 after 35 days (US$ 25 through a Nepali embassy).",
+        "lost_copy": "Copy of a lost certificate: NPR 500 (US$ 30 abroad)."
       },
       "processing_time": "Usually the same day at the ward office.",
       "steps": [
-        "A close family member goes to the ward office of the deceased person's permanent address",
+        "Within 35 days, the father, mother, spouse, son or daughter (otherwise a family member aged 18+) goes to the ward office of the deceased person's permanent address",
         "Fill the death registration form",
         "Submit the citizenship documents and hospital report",
         "Collect the death registration certificate",
@@ -365,7 +373,8 @@ SERVICES DATA (JSON):
       ],
       "where": "Ward office of the deceased person's permanent address",
       "portal": "https://donidcr.gov.np",
-      "source": "Department of National ID and Civil Registration (donidcr.gov.np)"
+      "source": "Department of National ID and Civil Registration (donidcr.gov.np)",
+      "fees_source": "National ID and Civil Registration Rules 2077, Schedule 3 (lawcommission.gov.np/content/12841)"
     },
     {
       "id": "divorce_certificate",
@@ -384,19 +393,22 @@ SERVICES DATA (JSON):
         "Lost: written application with details of the original registration"
       ],
       "fees": {
-        "registration": "Free within 35 days of the decision; small late fee after that (verify)"
+        "within_35_days": "No fee for the registration form within 35 days.",
+        "late": "Late fee NPR 200 after 35 days.",
+        "lost_copy": "Copy of a lost certificate: NPR 500."
       },
       "processing_time": "Usually the same day at the ward office after the court decision.",
       "steps": [
         "A divorce is decided by the District Court; consult a lawyer for the court case",
         "Get a certified copy of the court decision",
-        "Go to the ward office within 35 days and fill the divorce registration form",
+        "Either of the divorced persons goes to the ward office within 35 days and fills the divorce registration form",
         "Submit the court decision, marriage certificate and citizenship copies",
         "Collect the divorce registration certificate"
       ],
       "where": "District Court (decision), then your ward office (registration)",
       "portal": "https://donidcr.gov.np",
-      "source": "Department of National ID and Civil Registration (donidcr.gov.np); Supreme Court of Nepal (supremecourt.gov.np)"
+      "source": "Department of National ID and Civil Registration (donidcr.gov.np); Supreme Court of Nepal (supremecourt.gov.np)",
+      "fees_source": "National ID and Civil Registration Rules 2077, Schedule 3 (lawcommission.gov.np/content/12841)"
     },
     {
       "id": "pan",
@@ -451,9 +463,12 @@ SERVICES DATA (JSON):
         "Bank voucher or online payment receipt for tax paid"
       ],
       "fees": {
-        "filing": "No filing fee. Late filing or late payment can bring fees and interest (verify)."
+        "filing": "No fee to file a return.",
+        "late_return": "Late income tax return: fee of NPR 1,200 per return, or 0.1% a year of assessable income if higher, depending on taxpayer type (Income Tax Act s.117).",
+        "late_tax": "Unpaid tax: interest of 15% a year for each month or part month (s.119).",
+        "vat": "VAT return and payment due within 25 days after each month. Late return: NPR 1,000 per period or 0.05% of tax per day, whichever is higher; late payment adds 10% a year fee plus 15% a year interest (VAT Act s.18, 19, 26, 29)."
       },
-      "processing_time": "Annual return is due within 3 months after the fiscal year ends (by end of Ashwin); an extension may be requested. VAT returns are usually due within 25 days after each month.",
+      "processing_time": "Annual return is due within 3 months after the fiscal year ends (by end of Ashwin). You can apply in writing before the deadline for up to 3 more months, but interest still applies. VAT returns are due within 25 days after each month.",
       "steps": [
         "Salaried with only salary income: your employer usually deducts tax (TDS); check if you still need to file",
         "Self-employed or business: log in to the IRD taxpayer portal with your PAN",
@@ -463,7 +478,8 @@ SERVICES DATA (JSON):
       ],
       "where": "Online on the IRD taxpayer portal; help at your Inland Revenue Office (IRO) or Taxpayer Service Office (TSO)",
       "portal": "https://ird.gov.np",
-      "source": "Inland Revenue Department, Nepal (ird.gov.np)"
+      "source": "Inland Revenue Department, Nepal (ird.gov.np)",
+      "fees_source": "https://ird.gov.np/content/13405 (Income Tax Act 2058) and https://ird.gov.np/content/13407 (VAT Act 2052), as amended by Finance Act 2082"
     },
     {
       "id": "bank_account",
@@ -525,7 +541,8 @@ SERVICES DATA (JSON):
       ],
       "fees": {
         "demat": "Small opening fee plus a yearly renewal fee, set by CDSC (verify with your DP)",
-        "meroshare": "Small yearly Meroshare fee (verify)"
+        "meroshare": "Small yearly Meroshare fee (verify)",
+        "dematerialization": "No charge for converting paper shares to Demat (CDSC FAQ)."
       },
       "processing_time": "Usually 1-3 working days. Many DPs offer online KYC.",
       "steps": [
@@ -559,8 +576,11 @@ SERVICES DATA (JSON):
         "Claims: claim form and supporting bills, reports or certificates"
       ],
       "fees": {
-        "contribution": "For employees, contributions are shared by employer and employee as a percentage of basic salary (verify current rates on ssf.gov.np)",
-        "id_card": "Free or small fee (verify)"
+        "employee": "31% of basic salary: 20% from employer + 11% from employee.",
+        "self_employed": "31% of a chosen amount between the minimum basic wage and 3 times it.",
+        "informal_sector": "11% of the minimum basic wage, plus 9.37% added by the government.",
+        "foreign_employment": "At least 21.33% of the minimum basic wage.",
+        "id_card": "Free (SSF ID card with social security number)."
       },
       "processing_time": "Enrolment is done online by the employer. Claim processing time depends on the benefit.",
       "steps": [
@@ -572,7 +592,8 @@ SERVICES DATA (JSON):
       ],
       "where": "Online on the SSF portal or at a Social Security Fund office",
       "portal": "https://ssf.gov.np",
-      "source": "Social Security Fund, Nepal (ssf.gov.np)"
+      "source": "Social Security Fund, Nepal (ssf.gov.np)",
+      "fees_source": "https://ssf.gov.np/services/the-amount-to-be-deposited-in-the-fund-to-be-included-in-the-scheme and SSF operation procedures (ssf.gov.np)"
     },
     {
       "id": "electricity_bill",
@@ -588,12 +609,13 @@ SERVICES DATA (JSON):
       "documents": [
         "Payment: SC number (service connection number) and customer ID from your bill card",
         "Dispute: latest bill, a photo of the current meter reading, and a written application",
-        "Name transfer: application form, new owner's citizenship copy, land ownership certificate (lalpurja) or rental agreement, last paid bill, previous owner's consent or sale deed",
+        "Name transfer: application form, certified citizenship copy, land ownership certificate (lalpurja) copy, sale/transfer deed copy, proof that all electricity dues are paid",
         "Reconnection: payment of all dues plus the reconnection charge"
       ],
       "fees": {
-        "payment_timing": "Pay within 7 days of meter reading for a 2% rebate. Late fines increase step by step after 15 days, and the line can be disconnected for long non-payment (verify current rules).",
-        "name_transfer": "Small service fee at the distribution center (verify)."
+        "payment_timing": "Within 7 days of meter reading: 2% rebate. Days 8-15: bill amount. Up to day 30: +5%. Up to day 40: +10%. After 40 days: +25%. Unpaid lines can be disconnected.",
+        "reconnection": "Reconnection NPR 500 (plus NPR 10 application form).",
+        "name_transfer": "About NPR 500 to 2,000 depending on the case (inheritance/partition, sale, industrial); confirm the exact amount at your distribution center."
       },
       "processing_time": "Payment: instant online. Dispute: inspection usually within a few working days. Name transfer: a few working days.",
       "steps": [
@@ -604,7 +626,8 @@ SERVICES DATA (JSON):
       ],
       "where": "Your local Nepal Electricity Authority (NEA) distribution center",
       "portal": "https://www.nea.org.np",
-      "source": "Nepal Electricity Authority (nea.org.np)"
+      "source": "Nepal Electricity Authority (nea.org.np)",
+      "fees_source": "NEA citizen charter: https://nea.org.np/detail/citizen-charter"
     },
     {
       "id": "water_bill",
