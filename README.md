@@ -9,6 +9,8 @@ Team Members:
 
 **Sewa Sathi (सेवा साथी)**: AI guide for government, tax, banking and bill services in Nepal
 
+**Live Site**: https://babbagesewasathi-public.vercel.app/
+
 **Problem**: Paperwork in Nepal is scattered across offices, portals, banks and utilities. One missing document or unknown fee means repeat trips, late fees and reliance on middlemen, especially for people outside Kathmandu or less comfortable with English.
 
 **Solution**: A case-based guide, not a generic chatbot. It asks short follow-up questions (first-time or renewal, lost document), then builds a personalized checklist: documents, fees, deadlines, the right office or portal and the order of steps, as a PDF. It handles chained cases like "I lost my citizenship and need a PAN and bank account." Every answer shows a source and "last verified" date.
