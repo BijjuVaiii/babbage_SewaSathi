@@ -2,7 +2,7 @@
 
 All rules used by the Sewa Sathi web dashboard, in one file. Copy each section into your WhatsApp bot.
 
-> Generated from `services.json` (last verified: 2026-12-19). If you edit `services.json`, update Section 1 too.
+> Generated from `public/services.json` (last verified: 2026-12-19). If you edit `public/services.json`, update Section 1 too.
 
 ---
 

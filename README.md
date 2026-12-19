@@ -44,21 +44,27 @@ npm start                 # http://localhost:3000
 
 Needs Node.js 22 or newer. Get a Gemini API key at https://aistudio.google.com/apikey. The key stays on the server and is never sent to the browser.
 
+### Deploy on Vercel
+
+Import the repo in Vercel with the default settings (Framework: **Other**, no build command). Vercel serves `public/` as the website and runs `api/chat.js` as the chat function. Add `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, `MAX_OUTPUT_TOKENS`) under **Settings → Environment Variables**, then redeploy.
+
 ### Strict rules
 
 | Rule | Where |
 | --- | --- |
-| **Strict system prompt.** All of `services.json` is placed in the system prompt, and the model must answer only from it. | `SYSTEM_PROMPT` in `server.js` |
-| **Fixed refusal message.** For off-topic questions the model returns the `OUT_OF_SCOPE` token. The server replaces it with the fixed `REFUSAL_MESSAGE`, so the wording is always the same. Blocked or empty replies get the same message. | `REFUSAL_MESSAGE` in `server.js` |
-| **Short output limit.** `maxOutputTokens` (default 300, set by `MAX_OUTPUT_TOKENS`), a 1200-character cap on replies, and a 500-character cap on questions keep messages WhatsApp-sized. | `server.js` |
+| **Strict system prompt.** All of `services.json` is placed in the system prompt, and the model must answer only from it. | `SYSTEM_PROMPT` in `lib/sewa-sathi.js` |
+| **Fixed refusal message.** For off-topic questions the model returns the `OUT_OF_SCOPE` token. The server replaces it with the fixed `REFUSAL_MESSAGE`, so the wording is always the same. Blocked or empty replies get the same message. | `REFUSAL_MESSAGE` in `lib/sewa-sathi.js` |
+| **Short output limit.** `maxOutputTokens` (default 300, set by `MAX_OUTPUT_TOKENS`), a 1200-character cap on replies, and a 500-character cap on questions keep messages WhatsApp-sized. | `lib/sewa-sathi.js` |
 
 All rules for the WhatsApp bot, with the full system prompt, are in [WHATSAPP_BOT_RULES.md](WHATSAPP_BOT_RULES.md).
 
 ### Files
 
-- `server.js`: static server and `/api/chat` proxy to Gemini
-- `services.json`: service data (passport, PAN, bank account, NEA electricity bill). To add a service, add data here; no code changes are needed.
-- `public/`: dashboard UI (HTML, CSS and JS)
+- `lib/sewa-sathi.js`: system prompt, rules and Gemini call (shared by local server and Vercel)
+- `api/chat.js`: Vercel serverless function for `/api/chat`
+- `server.js`: local server for `npm start`
+- `public/services.json`: service data (passport, PAN, bank account, NEA electricity bill). To add a service, add data here; no code changes are needed.
+- `public/`: dashboard UI (HTML, CSS, JS and logo)
 - `WHATSAPP_BOT_RULES.md`: every rule and message in one file, ready to add to the WhatsApp bot
 
-> The fees and timelines in `services.json` are prototype data. Verify them with official sources before a public launch.
+> The fees and timelines in `public/services.json` are prototype data. Verify them with official sources before a public launch.

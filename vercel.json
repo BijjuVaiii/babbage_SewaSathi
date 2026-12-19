@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/chat.js": {
+      "includeFiles": "public/services.json",
+      "maxDuration": 30
+    }
+  }
+}
