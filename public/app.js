@@ -1,9 +1,14 @@
-const ICONS = { passport: "🛂", pan: "🧾", bank_account: "🏦", electricity_bill: "💡" };
+const ICONS = {
+  citizenship: "🪪", passport: "🛂", national_id: "🆔", voter_id: "🗳️", driving_license: "🚗", nrn: "🌏",
+  police_clearance: "👮", birth_certificate: "👶", death_certificate: "🕊️", divorce_certificate: "📜",
+  pan: "🧾", tax_filing: "📊", bank_account: "🏦", demat: "📈", ssf: "🛡️", electricity_bill: "💡", water_bill: "🚰",
+};
 const SUGGESTIONS = [
-  "What documents do I need for a new passport?",
-  "PAN kasari banaune?",
-  "बैंक खाता खोल्न के के चाहिन्छ?",
-  "My electricity bill is too high, what should I do?",
+  "I lost my citizenship, what should I do?",
+  "Driving license kasari banaune?",
+  "जन्म दर्ता गर्न के के चाहिन्छ?",
+  "How do I open a Demat account?",
+  "How do I get a police clearance report?",
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -58,7 +63,7 @@ function welcome() {
   messagesEl.innerHTML = "";
   addMessage(
     "bot",
-    "*नमस्ते! I'm Sewa Sathi.* 🙏\nI can guide you on:\n- 🛂 Passport\n- 🧾 PAN registration & tax filing basics\n- 🏦 Bank account opening (KYC)\n- 💡 NEA electricity bill\n\nAsk in English or नेपाली. Never share your PIN, OTP or passwords here."
+    "*नमस्ते! I'm Sewa Sathi.* 🙏\nI can guide you on:\n- 🪪 Citizenship, passport, national ID, voter ID, driving license, NRN card, police report\n- 👶 Birth, death and divorce registration\n- 🧾 PAN and income tax filing\n- 🏦 Bank account, Demat and SSF\n- 💡 Electricity and water bills\n\nAsk in English or नेपाली. Never share your PIN, OTP or passwords here."
   );
 }
 
@@ -139,12 +144,18 @@ function openService(service) {
   $("serviceDialog").showModal();
 }
 
-async function loadServices() {
-  services = await (await fetch("/services.json")).json();
-  const verified = new Date(services.meta.last_verified).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-  $("verifiedTop").textContent = `Information last verified: ${verified}`;
+let activeCategory = "All";
 
-  for (const s of services.services) {
+function renderServiceCards() {
+  const query = $("serviceSearch").value.trim().toLowerCase();
+  const list = $("serviceList");
+  list.innerHTML = "";
+  const matches = services.services.filter((s) => {
+    if (activeCategory !== "All" && s.category !== activeCategory) return false;
+    if (!query) return true;
+    return [s.name, s.name_ne, s.category, ...s.cases].join(" ").toLowerCase().includes(query);
+  });
+  for (const s of matches) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "service-card card";
@@ -154,10 +165,55 @@ async function loadServices() {
       <small>${escapeHtml(s.name_ne)}</small>
       <span class="more">View checklist →</span>`;
     btn.onclick = () => openService(s);
-    $("serviceList").appendChild(btn);
+    list.appendChild(btn);
+  }
+  $("serviceEmpty").hidden = matches.length > 0;
+}
 
+function renderCategoryFilters(categories) {
+  const wrap = $("serviceFilters");
+  for (const cat of ["All", ...categories]) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip";
+    chip.textContent = cat;
+    chip.setAttribute("aria-pressed", String(cat === activeCategory));
+    chip.onclick = () => {
+      activeCategory = cat;
+      wrap.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      renderServiceCards();
+    };
+    wrap.appendChild(chip);
+  }
+}
+
+// One link per official portal, named after the first source listed for it.
+function renderPortals() {
+  const seen = new Map();
+  for (const s of services.services) {
+    const host = new URL(s.portal).hostname.replace(/^www\./, "");
+    if (!seen.has(host)) seen.set(host, { url: s.portal, name: s.source.split(/[;(]/)[0].trim() });
+  }
+  $("portalList").innerHTML = [...seen.entries()]
+    .map(([host, p]) => `<li><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(p.name)}</span><small>${escapeHtml(host)} ↗</small></a></li>`)
+    .join("");
+}
+
+async function loadServices() {
+  services = await (await fetch("/services.json")).json();
+  const verified = new Date(services.meta.last_verified).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  $("verifiedTop").textContent = `Information last verified: ${verified}`;
+  $("serviceCount").textContent = services.services.length;
+
+  const categories = [...new Set(services.services.map((s) => s.category))];
+  renderCategoryFilters(categories);
+  renderServiceCards();
+  renderPortals();
+  $("serviceSearch").addEventListener("input", renderServiceCards);
+
+  for (const cat of categories) {
     const li = document.createElement("li");
-    li.textContent = s.name.split(" (")[0];
+    li.textContent = cat;
     $("footerServices").appendChild(li);
   }
 }

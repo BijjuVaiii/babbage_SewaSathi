@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Sewa Sathi (सेवा साथी) web chat dashboard powered by Google Gemini",
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.js"
+    "start": "node --env-file-if-exists=.env server.js",
+    "rules": "node scripts/build-whatsapp-rules.js"
   },
   "engines": {
     "node": ">=22"

@@ -13,7 +13,7 @@ Team Members:
 
 **Solution**: A case-based guide, not a generic chatbot. It asks short follow-up questions (first-time or renewal, lost document), then builds a personalized checklist: documents, fees, deadlines, the right office or portal and the order of steps, as a PDF. It handles chained cases like "I lost my citizenship and need a PAN and bank account." Every answer shows a source and "last verified" date.
 
-**Coverage**: citizenship, passport, PAN and tax filing guidance, bank account opening (KYC), electricity bill payment and disputes, plus WhatsApp reminders for deadlines.
+**Coverage**: citizenship, passport, national ID, voter ID, driving license, NRN card, police clearance, birth/death/divorce registration, PAN and income tax filing, bank account (KYC), Demat and Meroshare, SSF, and electricity and water bills, plus WhatsApp reminders for deadlines.
 
 **Features**: Nepali, English and Romanized Nepali chat, voice input, an "Am I ready?" document check, and a WhatsApp bot with buttons, voice notes and PDFs.
 
@@ -56,15 +56,15 @@ Import the repo in Vercel with the default settings (Framework: **Other**, no bu
 | **Fixed refusal message.** For off-topic questions the model returns the `OUT_OF_SCOPE` token. The server replaces it with the fixed `REFUSAL_MESSAGE`, so the wording is always the same. Blocked or empty replies get the same message. | `REFUSAL_MESSAGE` in `lib/sewa-sathi.js` |
 | **Short output limit.** `maxOutputTokens` (default 300, set by `MAX_OUTPUT_TOKENS`), a 1200-character cap on replies, and a 500-character cap on questions keep messages WhatsApp-sized. | `lib/sewa-sathi.js` |
 
-All rules for the WhatsApp bot, with the full system prompt, are in [WHATSAPP_BOT_RULES.md](WHATSAPP_BOT_RULES.md).
+All rules for the WhatsApp bot, with the full system prompt, are in [WHATSAPP_BOT_RULES.md](WHATSAPP_BOT_RULES.md). It is generated, so after changing services or rules run `npm run rules`.
 
 ### Files
 
 - `lib/sewa-sathi.js`: system prompt, rules and Gemini call (shared by local server and Vercel)
 - `api/chat.js`: Vercel serverless function for `/api/chat`
 - `server.js`: local server for `npm start`
-- `public/services.json`: service data (passport, PAN, bank account, NEA electricity bill). To add a service, add data here; no code changes are needed.
+- `public/services.json`: data for all 17 services. To add a service, add an entry here (and optionally an icon in `public/app.js`); the prompt, service cards, filters and portal links update automatically.
 - `public/`: dashboard UI (HTML, CSS, JS and logo)
-- `WHATSAPP_BOT_RULES.md`: every rule and message in one file, ready to add to the WhatsApp bot
+- `WHATSAPP_BOT_RULES.md`: every rule and message in one file, ready to add to the WhatsApp bot (built by `scripts/build-whatsapp-rules.js`)
 
 > The fees and timelines in `public/services.json` are prototype data. Verify them with official sources before a public launch.

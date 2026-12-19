@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sewa Sathi (सेवा साथी) | Civic Service Guide for Nepal</title>
-  <meta name="description" content="Sewa Sathi tells you which documents to bring, what it costs, and where to go for passport, PAN, bank account and electricity bill services in Nepal." />
+  <meta name="description" content="Sewa Sathi tells you which documents to bring, what it costs, and where to go for citizenship, passport, national ID, driving license, PAN, tax, bank, Demat, SSF and utility bill services in Nepal." />
   <link rel="icon" href="/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -41,7 +41,7 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Government · Tax · Banking · Utilities</p>
+          <p class="eyebrow">Identity · Civil registration · Tax · Banking · Utilities</p>
           <h1>Know exactly what to do next.</h1>
           <p class="hero-ne">कुन कागजात चाहिन्छ, कति शुल्क लाग्छ, कहाँ जाने — सजिलो भाषामा।</p>
           <p class="hero-sub">Documents, fees, offices and steps for common services in Nepal, explained in English or नेपाली, with the official source on every answer.</p>
@@ -51,7 +51,7 @@
           </div>
         </div>
         <ul class="trust">
-          <li><strong>Official sources</strong><span>Every answer cites the department or provider</span></li>
+          <li><strong><span id="serviceCount">17</span> services</strong><span>Every answer cites the official department or provider</span></li>
           <li><strong>English · नेपाली</strong><span>Also understands Romanized Nepali</span></li>
           <li><strong>Free for citizens</strong><span>No agents, no middlemen</span></li>
           <li><strong>Privacy first</strong><span>We never ask for PINs, OTPs or passwords</span></li>
@@ -65,7 +65,7 @@
           <img src="/logo.png" alt="" />
           <div>
             <h2>Sewa Sathi Assistant</h2>
-            <p>Guidance for passport, PAN, bank account and electricity bills</p>
+            <p>Guidance for documents, registration, tax, banking and bills in Nepal</p>
           </div>
           <button id="clearBtn" class="link-btn" type="button">↺ New conversation</button>
         </div>
@@ -82,7 +82,7 @@
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21 12 3 3.5V10l12 2-12 2z"/></svg>
             </button>
           </form>
-          <p class="fineprint">Sewa Sathi gives guidance only. It does not make payments or submit applications. Please confirm with the office, bank or NEA before you go.</p>
+          <p class="fineprint">Sewa Sathi gives guidance only. It does not make payments or submit applications. Please confirm with the office, bank or provider before you go.</p>
         </div>
       </div>
 
@@ -92,18 +92,13 @@
           <ul>
             <li>Never share your <strong>PIN, OTP, password</strong>, card or account number in any chat.</li>
             <li>Pay only through official portals, your bank app or licensed wallets.</li>
-            <li>Banks and NEA will never ask for your OTP by phone or message.</li>
+            <li>Banks, NEA and government offices will never ask for your OTP by phone or message.</li>
           </ul>
         </div>
 
         <div class="card">
           <h3>Official portals</h3>
-          <ul class="portals">
-            <li><a href="https://nepalpassport.gov.np" target="_blank" rel="noopener noreferrer"><span>Department of Passports</span><small>nepalpassport.gov.np ↗</small></a></li>
-            <li><a href="https://ird.gov.np" target="_blank" rel="noopener noreferrer"><span>Inland Revenue Department</span><small>ird.gov.np ↗</small></a></li>
-            <li><a href="https://www.nrb.org.np" target="_blank" rel="noopener noreferrer"><span>Nepal Rastra Bank</span><small>nrb.org.np ↗</small></a></li>
-            <li><a href="https://www.nea.org.np" target="_blank" rel="noopener noreferrer"><span>Nepal Electricity Authority</span><small>nea.org.np ↗</small></a></li>
-          </ul>
+          <ul class="portals" id="portalList"></ul>
         </div>
       </aside>
     </section>
@@ -114,7 +109,13 @@
           <h2>Services we guide you through</h2>
           <p>सेवाहरू · Select a service to see the full checklist of documents, fees and steps.</p>
         </div>
+        <div class="service-tools">
+          <div id="serviceFilters" class="filters" aria-label="Filter by category"></div>
+          <label for="serviceSearch" class="sr-only">Search services</label>
+          <input id="serviceSearch" class="search" type="search" placeholder="Search, e.g. license, lost, birth" />
+        </div>
         <div id="serviceList" class="service-grid"></div>
+        <p id="serviceEmpty" class="empty" hidden>No service matches your search.</p>
       </div>
     </section>
 
@@ -137,10 +138,10 @@
     <div class="container footer-inner">
       <div>
         <div class="footer-brand"><img src="/logo.png" alt="" /> Sewa Sathi · सेवा साथी</div>
-        <p>Sewa Sathi is an independent civic guidance service. It is not a government website and is not affiliated with any government office, bank or utility. Information is collected from official sources and may change; always confirm with the relevant office.</p>
+        <p>Sewa Sathi is an independent civic guidance service. It is not a government website and is not affiliated with any government office, bank, depository or utility. Information is collected from official sources and may change; always confirm with the relevant office.</p>
       </div>
       <div>
-        <h4>Services</h4>
+        <h4>Service categories</h4>
         <ul id="footerServices"></ul>
       </div>
       <div>
