@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "name": "Sewa Sathi (सेवा साथी)",
+    "last_verified": "2026-12-19",
+    "disclaimer": "Prototype data. Fees, rules and timelines can change. Always confirm with the office, bank or provider before you go."
+  },
+  "services": [
+    {
+      "id": "passport",
+      "name": "Passport (e-Passport)",
+      "name_ne": "राहदानी (ई-पासपोर्ट)",
+      "category": "Identity and civil documents",
+      "cases": ["first-time", "renewal", "lost or damaged", "minor (under 16)"],
+      "documents": [
+        "Original Nepali citizenship certificate + photocopy",
+        "Online pre-enrolment form printout with appointment slip",
+        "Fee payment voucher or online payment receipt",
+        "Renewal: old passport (original + copy of the bio-data page)",
+        "Lost passport: police report and a written application",
+        "Minor: parents' citizenship + birth registration certificate"
+      ],
+      "fees": {
+        "regular_34_pages": "NPR 5,000 (verify)",
+        "fast_track_34_pages": "NPR 12,000 (verify)",
+        "note": "Fees for 66-page passports, lost or damaged cases and applications from abroad are different."
+      },
+      "processing_time": "Regular: about 2-4 weeks. Fast track: a few working days. Varies by office.",
+      "steps": [
+        "Fill the online pre-enrolment form at the official portal and book an appointment",
+        "Pay the fee through the listed bank or online payment option",
+        "Go to the District Administration Office (DAO) or Department of Passports on your appointment date",
+        "Give biometrics (photo, fingerprints, signature) and submit documents",
+        "Collect the passport from the same office with your receipt"
+      ],
+      "where": "District Administration Office (DAO) of your district, or Department of Passports, Tripureshwor, Kathmandu (fast track)",
+      "portal": "https://emrtds.nepalpassport.gov.np",
+      "source": "Department of Passports, Government of Nepal (nepalpassport.gov.np)"
+    },
+    {
+      "id": "pan",
+      "name": "PAN registration (Personal / Business)",
+      "name_ne": "प्यान दर्ता",
+      "category": "Tax and revenue",
+      "cases": ["individual (personal PAN)", "sole proprietor / business", "lost PAN card"],
+      "documents": [
+        "Original citizenship certificate + photocopy",
+        "One recent passport-size photo",
+        "Online pre-registration submission number",
+        "Business PAN: firm/company registration certificate, owner's citizenship, office address details (rental agreement or land ownership)",
+        "Lost PAN card: written application and citizenship copy"
+      ],
+      "fees": {
+        "individual": "Free",
+        "business": "Free (other registration fees are separate)"
+      },
+      "processing_time": "Often the same day after verification at the office.",
+      "steps": [
+        "Go to the Inland Revenue Department portal and choose Taxpayer Portal > Registration (PAN)",
+        "Fill the online form and note the submission number",
+        "Visit your nearest Inland Revenue Office (IRO) or Taxpayer Service Office (TSO) within the given time",
+        "Submit documents for verification and get your PAN number/card",
+        "For income tax filing: log in to the taxpayer portal with your PAN and file the return before the deadline (usually by end of Ashwin for the previous fiscal year)"
+      ],
+      "where": "Nearest Inland Revenue Office (IRO) or Taxpayer Service Office (TSO)",
+      "portal": "https://ird.gov.np",
+      "source": "Inland Revenue Department, Nepal (ird.gov.np)"
+    },
+    {
+      "id": "bank_account",
+      "name": "Bank account opening (KYC checklist)",
+      "name_ne": "बैंक खाता खोल्ने (KYC)",
+      "category": "Banking",
+      "cases": ["savings account", "minor account", "account for a foreign worker / remittance", "no citizenship yet"],
+      "documents": [
+        "Original citizenship certificate + photocopy (or passport / national ID)",
+        "Two recent passport-size photos",
+        "Filled KYC (Know Your Customer) form from the bank",
+        "Current address details (ward number, tole) and mobile number",
+        "Nominee details (name, relation, citizenship copy) if asked",
+        "Minor account: birth certificate + guardian's citizenship",
+        "Some banks: PAN or a utility bill as address proof"
+      ],
+      "fees": {
+        "opening": "Usually free. Minimum balance depends on account type; many banks offer zero-balance accounts.",
+        "note": "Debit card and mobile banking may have yearly charges."
+      },
+      "processing_time": "Usually the same day. Some banks allow online account opening with a later branch visit for verification.",
+      "steps": [
+        "Choose a bank or branch and the account type",
+        "Collect and fill the KYC form (or fill it online on the bank's website/app)",
+        "Submit documents, photos and fingerprints at the branch",
+        "Deposit the minimum amount if required",
+        "Collect the account number, cheque book and request debit card / mobile banking"
+      ],
+      "where": "Any branch of a Nepal Rastra Bank licensed bank or financial institution",
+      "portal": "Official website or app of your chosen bank",
+      "source": "Nepal Rastra Bank KYC guidelines and bank branch procedures"
+    },
+    {
+      "id": "electricity_bill",
+      "name": "Electricity bill (NEA): payment, dispute, name transfer",
+      "name_ne": "बिजुली बिल (नेपाल विद्युत प्राधिकरण)",
+      "category": "Household bills and utilities",
+      "cases": ["pay a bill", "wrong or high bill (dispute)", "name transfer on meter", "reconnection after disconnection"],
+      "documents": [
+        "Payment: SC number (service connection number) and customer ID from your bill card",
+        "Dispute: latest bill, a photo of the current meter reading, and a written application",
+        "Name transfer: application form, new owner's citizenship copy, land ownership certificate (lalpurja) or rental agreement, last paid bill, previous owner's consent or sale deed",
+        "Reconnection: payment of all dues plus the reconnection charge"
+      ],
+      "fees": {
+        "payment_timing": "Pay within 7 days of meter reading for a 2% rebate. Late fines increase step by step after 15 days, and the line can be disconnected for long non-payment (verify current rules).",
+        "name_transfer": "Small service fee at the distribution center (verify)."
+      },
+      "processing_time": "Payment: instant online. Dispute: inspection usually within a few working days. Name transfer: a few working days.",
+      "steps": [
+        "Pay: use the NEA counter, a bank app, or a licensed wallet (eSewa, Khalti etc.) with your NEA counter name + SC number + customer ID",
+        "Dispute: take a meter photo, write a short application and submit it at your NEA distribution center; ask for a meter check",
+        "Name transfer: collect the form at the distribution center, attach documents, clear dues and submit",
+        "Keep the receipt or transaction ID for every payment"
+      ],
+      "where": "Your local Nepal Electricity Authority (NEA) distribution center",
+      "portal": "https://www.nea.org.np",
+      "source": "Nepal Electricity Authority (nea.org.np)"
+    }
+  ]
+}

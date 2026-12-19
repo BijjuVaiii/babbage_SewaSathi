@@ -1,0 +1,13 @@
+{
+  "name": "sewa-sathi-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sewa Sathi (सेवा साथी) web chat dashboard powered by Google Gemini",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
