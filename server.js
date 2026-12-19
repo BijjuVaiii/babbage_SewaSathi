@@ -64,6 +64,14 @@ const server = http.createServer(async (req, res) => {
   res.end();
 });
 
+server.on("error", (err) => {
+  if (err.code === "EADDRINUSE") {
+    console.error(`Port ${PORT} is already in use. Stop the other server, or run with another port: PORT=3001 npm start`);
+    process.exit(1);
+  }
+  throw err;
+});
+
 server.listen(PORT, () => {
   console.log(`Sewa Sathi dashboard running at http://localhost:${PORT}`);
   if (!process.env.GEMINI_API_KEY) console.warn("Warning: GEMINI_API_KEY is not set. Chat will not work until you add it to .env");
