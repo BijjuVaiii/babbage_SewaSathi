@@ -63,8 +63,8 @@ All rules for the WhatsApp bot, with the full system prompt, are in [WHATSAPP_BO
 - `lib/sewa-sathi.js`: system prompt, rules and Gemini call (shared by local server and Vercel)
 - `api/chat.js`: Vercel serverless function for `/api/chat`
 - `server.js`: local server for `npm start`
-- `public/services.json`: data for all 17 services. To add a service, add an entry here (and optionally an icon in `public/app.js`); the prompt, service cards, filters and portal links update automatically.
-- `public/`: dashboard UI (HTML, CSS, JS and logo)
+- `public/services.json`: data for all 17 services. To add a service, add an entry here (and optionally an icon in `public/app.js`); the prompt, sidebar service list, search and portal links update automatically.
+- `public/`: chat UI (full-screen chat with a sidebar for services, how it works, safety and portals)
 - `WHATSAPP_BOT_RULES.md`: every rule and message in one file, ready to add to the WhatsApp bot (built by `scripts/build-whatsapp-rules.js`)
 
 > The fees and timelines in `public/services.json` are prototype data. Verify them with official sources before a public launch.

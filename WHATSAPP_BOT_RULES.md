@@ -338,7 +338,7 @@ SERVICES DATA (JSON):
       "where": "Your ward office (local registrar)",
       "portal": "https://donidcr.gov.np",
       "source": "Department of National ID and Civil Registration (donidcr.gov.np)",
-      "fees_source": "National ID and Civil Registration Rules 2077, Schedule 3 (lawcommission.gov.np/content/12841)"
+      "fees_source": "National ID and Civil Registration Rules 2077, Schedule 3: https://lawcommission.gov.np/content/12841/12841-national-identity-card-and-vit/"
     },
     {
       "id": "death_certificate",
@@ -374,7 +374,7 @@ SERVICES DATA (JSON):
       "where": "Ward office of the deceased person's permanent address",
       "portal": "https://donidcr.gov.np",
       "source": "Department of National ID and Civil Registration (donidcr.gov.np)",
-      "fees_source": "National ID and Civil Registration Rules 2077, Schedule 3 (lawcommission.gov.np/content/12841)"
+      "fees_source": "National ID and Civil Registration Rules 2077, Schedule 3: https://lawcommission.gov.np/content/12841/12841-national-identity-card-and-vit/"
     },
     {
       "id": "divorce_certificate",
@@ -408,7 +408,7 @@ SERVICES DATA (JSON):
       "where": "District Court (decision), then your ward office (registration)",
       "portal": "https://donidcr.gov.np",
       "source": "Department of National ID and Civil Registration (donidcr.gov.np); Supreme Court of Nepal (supremecourt.gov.np)",
-      "fees_source": "National ID and Civil Registration Rules 2077, Schedule 3 (lawcommission.gov.np/content/12841)"
+      "fees_source": "National ID and Civil Registration Rules 2077, Schedule 3: https://lawcommission.gov.np/content/12841/12841-national-identity-card-and-vit/"
     },
     {
       "id": "pan",

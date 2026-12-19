@@ -4,159 +4,94 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sewa Sathi (सेवा साथी) | Civic Service Guide for Nepal</title>
-  <meta name="description" content="Sewa Sathi tells you which documents to bring, what it costs, and where to go for citizenship, passport, national ID, driving license, PAN, tax, bank, Demat, SSF and utility bill services in Nepal." />
+  <meta name="description" content="Ask Sewa Sathi which documents to bring, what it costs and where to go for citizenship, passport, national ID, driving license, PAN, tax, bank, Demat, SSF and utility bill services in Nepal." />
   <link rel="icon" href="/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <div class="utility">
-    <div class="container utility-inner">
-      <span>🇳🇵 Independent citizen service guide for Nepal · नेपालका नागरिकका लागि सेवा मार्गदर्शक</span>
-      <span class="utility-right"><span id="verifiedTop">Information last verified: —</span></span>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Sewa Sathi home">
-        <img src="/logo.png" alt="Sewa Sathi logo" />
-        <span>
-          <span class="brand-name">Sewa <em>Sathi</em> <small>सेवा साथी</small></span>
-          <span class="brand-tag">सधैँ तपाईंको साथमा · Always by your side</span>
-        </span>
-      </a>
-      <nav class="main-nav" aria-label="Main">
-        <a href="#assistant">Ask a question</a>
-        <a href="#services">Services</a>
-        <a href="#how">How it works</a>
-        <a href="#safety">Safety</a>
-      </nav>
-    </div>
-    <div class="flag-stripe"></div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">Identity · Civil registration · Tax · Banking · Utilities</p>
-          <h1>Know exactly what to do next.</h1>
-          <p class="hero-ne">कुन कागजात चाहिन्छ, कति शुल्क लाग्छ, कहाँ जाने — सजिलो भाषामा।</p>
-          <p class="hero-sub">Documents, fees, offices and steps for common services in Nepal, explained in English or नेपाली, with the official source on every answer.</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#assistant">Ask Sewa Sathi</a>
-            <a class="btn btn-outline" href="#services">Browse services</a>
-          </div>
-        </div>
-        <ul class="trust">
-          <li><strong><span id="serviceCount">17</span> services</strong><span>Every answer cites the official department or provider</span></li>
-          <li><strong>English · नेपाली</strong><span>Also understands Romanized Nepali</span></li>
-          <li><strong>Free for citizens</strong><span>No agents, no middlemen</span></li>
-          <li><strong>Privacy first</strong><span>We never ask for PINs, OTPs or passwords</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="container workspace" id="assistant">
-      <div class="chat card">
-        <div class="chat-head">
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="/" aria-label="Sewa Sathi home">
           <img src="/logo.png" alt="" />
-          <div>
-            <h2>Sewa Sathi Assistant</h2>
-            <p>Guidance for documents, registration, tax, banking and bills in Nepal</p>
-          </div>
-          <button id="clearBtn" class="link-btn" type="button">↺ New conversation</button>
+          <span><strong>Sewa <em>Sathi</em></strong><small>सेवा साथी</small></span>
+        </a>
+        <button class="icon-btn only-mobile" id="closeSidebar" type="button" aria-label="Close menu">✕</button>
+      </div>
+
+      <button class="new-chat" id="newChat" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+        New chat
+      </button>
+
+      <div class="side-section services-section">
+        <div class="side-label">Services <span id="serviceCount" class="count"></span></div>
+        <label for="serviceSearch" class="sr-only">Search services</label>
+        <input id="serviceSearch" class="side-search" type="search" placeholder="Search services…" />
+        <nav id="serviceList" class="service-list" aria-label="Services"></nav>
+        <p id="serviceEmpty" class="side-empty" hidden>No service found.</p>
+      </div>
+
+      <div class="side-section side-links">
+        <button type="button" class="side-link" data-info="how">
+          <span aria-hidden="true">🧭</span> How it works
+        </button>
+        <button type="button" class="side-link" data-info="safety">
+          <span aria-hidden="true">🔒</span> Safety tips
+        </button>
+        <button type="button" class="side-link" data-info="portals">
+          <span aria-hidden="true">🏛️</span> Official portals
+        </button>
+        <button type="button" class="side-link" data-info="about">
+          <span aria-hidden="true">ℹ️</span> About Sewa Sathi
+        </button>
+      </div>
+
+      <div class="sidebar-foot">
+        <span id="verified">Information last verified: —</span>
+        <span>Independent guide · not a government website</span>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="toggleSidebar" type="button" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        </button>
+        <span class="topbar-title">Sewa Sathi</span>
+      </header>
+
+      <section class="stage" id="stage">
+        <div class="hero" id="hero">
+          <img class="hero-logo" src="/logo.png" alt="Sewa Sathi logo" />
+          <h1>नमस्ते! How can I help you today?</h1>
+          <p>Documents, fees, offices and steps for services in Nepal. Ask in English, नेपाली or Romanized Nepali.</p>
         </div>
 
-        <div id="messages" class="messages" aria-live="polite"></div>
+        <div class="thread" id="messages" aria-live="polite"></div>
 
-        <div class="chat-foot">
-          <div id="suggestions" class="suggestions" aria-label="Suggested questions"></div>
+        <div class="composer-wrap">
           <form id="chatForm" class="composer">
             <label for="input" class="sr-only">Your question</label>
-            <textarea id="input" rows="1" maxlength="500" placeholder="Type your question, e.g. What documents do I need to renew my passport?" required></textarea>
-            <span id="counter" class="counter">0/500</span>
-            <button id="sendBtn" type="submit" aria-label="Send question">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21 12 3 3.5V10l12 2-12 2z"/></svg>
-            </button>
+            <textarea id="input" rows="1" maxlength="500" placeholder="Ask about citizenship, passport, license, PAN, bills…" required></textarea>
+            <div class="composer-bar">
+              <span id="counter" class="counter">0/500</span>
+              <button id="sendBtn" type="submit" aria-label="Send question">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 4l7 7-1.4 1.4L13 7.8V20h-2V7.8l-4.6 4.6L5 11z"/></svg>
+              </button>
+            </div>
           </form>
-          <p class="fineprint">Sewa Sathi gives guidance only. It does not make payments or submit applications. Please confirm with the office, bank or provider before you go.</p>
+          <div id="suggestions" class="suggestions" aria-label="Suggested questions"></div>
+          <p class="fineprint">Sewa Sathi gives guidance only and can make mistakes. Never share PINs, OTPs or passwords. Confirm with the office before you go.</p>
         </div>
-      </div>
+      </section>
+    </main>
+  </div>
 
-      <aside class="side">
-        <div class="card notice" id="safety">
-          <h3>🔒 Stay safe</h3>
-          <ul>
-            <li>Never share your <strong>PIN, OTP, password</strong>, card or account number in any chat.</li>
-            <li>Pay only through official portals, your bank app or licensed wallets.</li>
-            <li>Banks, NEA and government offices will never ask for your OTP by phone or message.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Official portals</h3>
-          <ul class="portals" id="portalList"></ul>
-        </div>
-      </aside>
-    </section>
-
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-head">
-          <h2>Services we guide you through</h2>
-          <p>सेवाहरू · Select a service to see the full checklist of documents, fees and steps.</p>
-        </div>
-        <div class="service-tools">
-          <div id="serviceFilters" class="filters" aria-label="Filter by category"></div>
-          <label for="serviceSearch" class="sr-only">Search services</label>
-          <input id="serviceSearch" class="search" type="search" placeholder="Search, e.g. license, lost, birth" />
-        </div>
-        <div id="serviceList" class="service-grid"></div>
-        <p id="serviceEmpty" class="empty" hidden>No service matches your search.</p>
-      </div>
-    </section>
-
-    <section class="section alt" id="how">
-      <div class="container">
-        <div class="section-head">
-          <h2>How it works</h2>
-          <p>कसरी काम गर्छ</p>
-        </div>
-        <ol class="steps">
-          <li><span>1</span><h3>Ask your question</h3><p>Type in English, नेपाली or Romanized Nepali. Tell us if it is first-time, renewal or a lost document.</p></li>
-          <li><span>2</span><h3>Get your checklist</h3><p>See the documents, fees, processing time and the correct order of steps for your case.</p></li>
-          <li><span>3</span><h3>Go once, fully prepared</h3><p>Visit the right office or portal with everything ready. Confirm details with the office before you go.</p></li>
-        </ol>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <div class="footer-brand"><img src="/logo.png" alt="" /> Sewa Sathi · सेवा साथी</div>
-        <p>Sewa Sathi is an independent civic guidance service. It is not a government website and is not affiliated with any government office, bank, depository or utility. Information is collected from official sources and may change; always confirm with the relevant office.</p>
-      </div>
-      <div>
-        <h4>Service categories</h4>
-        <ul id="footerServices"></ul>
-      </div>
-      <div>
-        <h4>Our principles</h4>
-        <ul>
-          <li>We never sell personal data</li>
-          <li>We never act as a paid middleman</li>
-          <li>Sponsors never influence official answers</li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">© <span id="year"></span> Sewa Sathi. Guidance only, not legal or financial advice.</div>
-  </footer>
-
-  <dialog id="serviceDialog" class="dialog">
+  <dialog id="dialog" class="dialog">
     <form method="dialog" class="dialog-close"><button aria-label="Close">✕</button></form>
     <div id="dialogBody"></div>
   </dialog>
